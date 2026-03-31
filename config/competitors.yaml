@@ -1,0 +1,49 @@
+competitors:
+  - id: monday
+    name: "Monday.com"
+    short_name: "Monday"
+    keywords:
+      - "monday.com"
+      - "mondaydotcom"
+      - "@mondaydotcom"
+      - "monday software"
+
+  - id: asana
+    name: "Asana"
+    short_name: "Asana"
+    keywords:
+      - "asana"
+      - "@asana"
+      - "asana app"
+      - "asana project management"
+
+  - id: notion
+    name: "Notion"
+    short_name: "Notion"
+    keywords:
+      - "notion"
+      - "@NotionHQ"
+      - "notion app"
+      - "notion workspace"
+
+  - id: clickup
+    name: "ClickUp"
+    short_name: "ClickUp"
+    keywords:
+      - "clickup"
+      - "@clickup"
+      - "click up"
+      - "clickup app"
+
+  - id: linear
+    name: "Linear"
+    short_name: "Linear"
+    keywords:
+      - "linear app"
+      - "@linear_app"
+      - "linearapp"
+      - "linear project"
+
+monitoring:
+  share_of_voice_window_hours: 24
+  sentiment_comparison_window_hours: 168

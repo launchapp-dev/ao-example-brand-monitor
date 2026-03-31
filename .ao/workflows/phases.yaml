@@ -1,0 +1,171 @@
+phases:
+  collect-mentions:
+    mode: command
+    command:
+      program: bash
+      args: ["-c", "bash scripts/collect-mentions.sh"]
+      cwd_mode: project_root
+      timeout_secs: 60
+    capabilities:
+      mutates_state: true
+      writes_files: true
+
+  validate-mentions:
+    mode: agent
+    agent: mention-scanner
+    directive: |
+      Process raw mentions from data/mentions-raw.json.
+
+      Steps:
+      1. Read data/mentions-raw.json
+      2. Deduplicate: remove mentions where text similarity > 85% to another mention
+      3. Filter spam: discard mentions that look like bot posts (repetitive patterns, no real content,
+         promotional links, generic marketing copy)
+      4. Categorize each mention by subject using the brand profile in config/brand-profile.yaml:
+         - product: mentions specific products/features
+         - service: mentions customer service, support, delivery
+         - executive: mentions named executives or leadership
+         - competitor: primarily about a competitor, brand mentioned in comparison
+         - general: general brand name mentions
+      5. Tag mention type: praise, complaint, question, news, review, neutral
+      6. Flag is_high_reach: true if reach > 10000
+      7. Assign quality_score: 0.8+ for verified news/major platforms, 0.5 for social, 0.3 for forums
+      8. Write data/mentions-validated.json
+
+      Log summary: total received, deduplicated count, spam-filtered count, retained count.
+    capabilities:
+      mutates_state: true
+      writes_files: true
+
+  score-sentiment:
+    mode: command
+    command:
+      program: bash
+      args: ["-c", "bash scripts/score-sentiment.sh"]
+      cwd_mode: project_root
+      timeout_secs: 60
+    capabilities:
+      mutates_state: true
+      writes_files: true
+
+  analyze-sentiment:
+    mode: agent
+    agent: sentiment-analyst
+    directive: |
+      Perform deep sentiment analysis on the scored mentions.
+
+      Steps:
+      1. Read data/sentiment-scored.json (mentions with sentiment_score field)
+      2. Check data/history/ for historical files — load the most recent 30 days of daily summaries
+         to establish 7-day and 30-day baseline averages. If no history exists, note that baselines
+         are unavailable and proceed with current-period analysis only.
+      3. For each mention, classify the primary emotion: joy, anger, sadness, fear, surprise, disgust, neutral
+      4. Group mentions into topic clusters based on shared themes in the text
+         (e.g., "pricing", "customer service", "product quality", "delivery", "app bugs")
+      5. Calculate all aggregate metrics: overall score (weighted by reach), by-platform breakdown,
+         by-category breakdown, volume vs baseline
+      6. Identify top 5 positive and top 5 negative mentions by impact score (reach × |sentiment_score|)
+      7. Flag any anomalies: score drop > 0.2 from 7-day avg, volume spike > 1.5x, unusual topic concentration
+      8. Write data/sentiment-analysis.json with full results
+    capabilities:
+      mutates_state: true
+      writes_files: true
+
+  competitive-comparison:
+    mode: agent
+    agent: competitive-analyst
+    directive: |
+      Produce competitive intelligence by comparing the brand's sentiment against competitors.
+
+      Steps:
+      1. Read config/competitors.yaml for competitor list
+      2. Read data/sentiment-analysis.json for own-brand metrics
+      3. Read data/competitive-mentions.json for pre-collected competitor mention data
+      4. For each competitor, calculate: share of voice, sentiment score, trend direction, top topics
+      5. Compute overall share of voice for own brand vs each competitor
+      6. Identify topics where own-brand underperforms (sentiment gap > 0.2) — these are risk areas
+      7. Check if any competitor is gaining share of voice while own-brand is declining
+      8. Note any competitor experiencing a crisis (negative spike) — category-level context
+      9. Write data/competitive-report.json with full competitive analysis
+    capabilities:
+      mutates_state: true
+      writes_files: true
+
+  detect-crisis:
+    mode: agent
+    agent: crisis-detector
+    directive: |
+      Evaluate all brand intelligence signals and issue a crisis severity verdict.
+
+      Steps:
+      1. Read data/sentiment-analysis.json
+      2. Read data/competitive-report.json
+      3. Read config/crisis-thresholds.yaml for the numeric thresholds per severity level
+      4. Use sequential-thinking tool to reason through each of these indicators one at a time:
+         a) SENTIMENT DROP — compare overall_score change_from_7d vs thresholds.watch.sentiment_drop,
+            thresholds.alert.sentiment_drop, thresholds.crisis.sentiment_drop
+         b) VOLUME SPIKE — compare negative mention volume ratio vs thresholds for each level
+         c) VIRAL COMPLAINT — check for any mention with reach > 10000 and sentiment_score < -0.5
+         d) EXECUTIVE MENTION — check if executive-category mentions are trending negative
+         e) COMPETITOR DISPLACEMENT — check displacement_risks in competitive-report.json
+         f) TOPIC VELOCITY — check emerging_narratives for negative topics with high velocity
+         g) MEDIA PICKUP — check if news/blog platform has disproportionate negative volume
+      5. Determine the highest severity level triggered
+      6. Write data/crisis-assessment.json with verdict, score, triggered indicators, and primary issue
+
+      Then emit your phase decision as the LAST line of output (JSON only, no other text on that line):
+      {"verdict": "<nominal|watch|alert|crisis>", "reason": "<brief explanation>"}
+    capabilities:
+      mutates_state: true
+      writes_files: true
+    decision_contract:
+      required_fields: [verdict, reason]
+
+  draft-response:
+    mode: agent
+    agent: crisis-responder
+    directive: |
+      A brand alert or crisis has been detected. Draft all necessary response materials for the PR team.
+
+      Steps:
+      1. Read data/crisis-assessment.json to understand the specific issue, severity, and evidence
+      2. Read data/sentiment-analysis.json — identify the specific mentions and topics driving the crisis
+      3. Read config/brand-voice.yaml for tone, values, and communication guidelines
+      4. Read config/response-templates.md for template structures
+      5. Draft platform responses for each platform showing significant negative activity:
+         - Twitter/X: ≤280 character acknowledgment with empathy and next steps
+         - LinkedIn: professional 2–3 paragraph statement
+         - Press/Media: formal statement for any media inquiries
+      6. Write internal talking points: 5–7 key messages, what to say, what NOT to say
+      7. Write escalation brief: situation, impact, actions, recommended timing, owner assignments
+      8. Ensure all responses align with brand voice — no defensiveness, no over-promising
+
+      Write output/crisis-response.md and output/escalation-brief.md.
+    capabilities:
+      mutates_state: true
+      writes_files: true
+
+  generate-report:
+    mode: agent
+    agent: brand-reporter
+    directive: |
+      Compile the comprehensive brand health report for this monitoring cycle.
+
+      Steps:
+      1. Read data/sentiment-analysis.json
+      2. Read data/competitive-report.json
+      3. Read data/crisis-assessment.json
+      4. Check if output/crisis-response.md exists — if so, include a Crisis Response section
+      5. Read config/report-template.md for required structure
+      6. Check reports/ directory for previous reports to provide historical context in the narrative
+      7. Compile the report with all required sections (see template)
+      8. Calculate the Brand Health Score: composite of sentiment (40%), volume trend (20%),
+         competitive position (25%), crisis status (15%)
+      9. Write reports/brand-health-{today's date in YYYY-MM-DD format}.md
+
+      The report should be executive-ready: clear headers, bullet points, tables where helpful.
+      Every section should answer "so what?" — not just data, but implications and next steps.
+    capabilities:
+      mutates_state: true
+      writes_files: true
+      requires_commit: false

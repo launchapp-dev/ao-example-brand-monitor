@@ -1,0 +1,16 @@
+{
+  "date": "2026-03-25",
+  "total_mentions": 102,
+  "overall_sentiment": 0.27,
+  "reach_weighted_sentiment": 0.24,
+  "positive_count": 49,
+  "neutral_count": 31,
+  "negative_count": 22,
+  "by_platform": {
+    "twitter": {"count": 48, "avg_sentiment": 0.28},
+    "reddit": {"count": 26, "avg_sentiment": 0.20},
+    "linkedin": {"count": 16, "avg_sentiment": 0.34},
+    "news": {"count": 6, "avg_sentiment": 0.18},
+    "review-site": {"count": 6, "avg_sentiment": 0.36}
+  }
+}

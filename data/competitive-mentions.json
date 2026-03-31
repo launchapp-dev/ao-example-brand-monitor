@@ -1,0 +1,126 @@
+{
+  "collected_at": "2026-03-30T12:00:00Z",
+  "collection_period": "last_24_hours",
+  "competitors": {
+    "monday": {
+      "brand": "Monday.com",
+      "total_mentions": 312,
+      "avg_sentiment": 0.28,
+      "sentiment_trend": "stable",
+      "top_topics": ["ease of use", "automations", "pricing", "onboarding"],
+      "high_reach_count": 8,
+      "platform_breakdown": {
+        "twitter": {"count": 145, "avg_sentiment": 0.31},
+        "reddit": {"count": 89, "avg_sentiment": 0.22},
+        "linkedin": {"count": 45, "avg_sentiment": 0.35},
+        "news": {"count": 12, "avg_sentiment": 0.18},
+        "review-site": {"count": 21, "avg_sentiment": 0.41}
+      },
+      "notable_mentions": [
+        {
+          "platform": "twitter",
+          "text": "Monday.com's new AI assistant is actually useful for scheduling — automatically slots tasks based on team availability. Solid update.",
+          "reach": 8900,
+          "sentiment_score": 0.65
+        }
+      ]
+    },
+    "asana": {
+      "brand": "Asana",
+      "total_mentions": 287,
+      "avg_sentiment": 0.21,
+      "sentiment_trend": "declining",
+      "top_topics": ["task management", "integrations", "mobile app", "notifications"],
+      "high_reach_count": 6,
+      "platform_breakdown": {
+        "twitter": {"count": 134, "avg_sentiment": 0.18},
+        "reddit": {"count": 78, "avg_sentiment": 0.15},
+        "linkedin": {"count": 42, "avg_sentiment": 0.32},
+        "news": {"count": 8, "avg_sentiment": 0.12},
+        "review-site": {"count": 25, "avg_sentiment": 0.35}
+      },
+      "notable_mentions": [
+        {
+          "platform": "reddit",
+          "text": "Asana's pricing has gotten out of control. Switched to Apex after 3 years — more features for less money.",
+          "reach": 28000,
+          "sentiment_score": -0.45
+        }
+      ]
+    },
+    "notion": {
+      "brand": "Notion",
+      "total_mentions": 445,
+      "avg_sentiment": 0.42,
+      "sentiment_trend": "rising",
+      "top_topics": ["docs", "databases", "AI features", "templates", "flexibility"],
+      "high_reach_count": 15,
+      "platform_breakdown": {
+        "twitter": {"count": 210, "avg_sentiment": 0.48},
+        "reddit": {"count": 112, "avg_sentiment": 0.38},
+        "linkedin": {"count": 67, "avg_sentiment": 0.44},
+        "news": {"count": 31, "avg_sentiment": 0.35},
+        "review-site": {"count": 25, "avg_sentiment": 0.51}
+      },
+      "notable_mentions": [
+        {
+          "platform": "twitter",
+          "text": "Notion AI just became my default thinking tool. Everything in one place — docs, tasks, databases, AI search. Hard to beat.",
+          "reach": 45000,
+          "sentiment_score": 0.88
+        }
+      ]
+    },
+    "clickup": {
+      "brand": "ClickUp",
+      "total_mentions": 198,
+      "avg_sentiment": 0.12,
+      "sentiment_trend": "stable",
+      "top_topics": ["feature bloat", "complexity", "customization", "pricing"],
+      "high_reach_count": 4,
+      "platform_breakdown": {
+        "twitter": {"count": 89, "avg_sentiment": 0.08},
+        "reddit": {"count": 67, "avg_sentiment": 0.05},
+        "linkedin": {"count": 24, "avg_sentiment": 0.22},
+        "news": {"count": 5, "avg_sentiment": 0.18},
+        "review-site": {"count": 13, "avg_sentiment": 0.31}
+      },
+      "notable_mentions": [
+        {
+          "platform": "reddit",
+          "text": "ClickUp has too many features. I spend more time setting it up than actually using it. Going back to something simpler.",
+          "reach": 18000,
+          "sentiment_score": -0.52
+        }
+      ]
+    },
+    "linear": {
+      "brand": "Linear",
+      "total_mentions": 167,
+      "avg_sentiment": 0.58,
+      "sentiment_trend": "rising",
+      "top_topics": ["reliability", "speed", "developer experience", "simplicity", "design"],
+      "high_reach_count": 7,
+      "platform_breakdown": {
+        "twitter": {"count": 89, "avg_sentiment": 0.62},
+        "reddit": {"count": 45, "avg_sentiment": 0.55},
+        "linkedin": {"count": 18, "avg_sentiment": 0.52},
+        "news": {"count": 9, "avg_sentiment": 0.48},
+        "review-site": {"count": 6, "avg_sentiment": 0.71}
+      },
+      "notable_mentions": [
+        {
+          "platform": "twitter",
+          "text": "Linear has been up for 427 days straight. This is why we pay for SaaS — reliability. Apex take note.",
+          "reach": 22000,
+          "sentiment_score": 0.71
+        }
+      ]
+    }
+  },
+  "market_totals": {
+    "all_brands_mention_volume": 1533,
+    "category_avg_sentiment": 0.32,
+    "category_sentiment_trend": "stable"
+  }
+}

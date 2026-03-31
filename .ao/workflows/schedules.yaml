@@ -1,0 +1,10 @@
+schedules:
+  - id: brand-pulse
+    cron: "0 */4 * * *"
+    workflow_ref: daily-monitoring
+    enabled: true
+
+  - id: weekly-brand-report
+    cron: "0 8 * * 1"
+    workflow_ref: weekly-summary
+    enabled: true

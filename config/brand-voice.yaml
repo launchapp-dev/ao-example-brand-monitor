@@ -1,0 +1,40 @@
+brand_voice:
+  personality:
+    - "Professional but approachable"
+    - "Direct and clear — no jargon or corporate-speak"
+    - "Empathetic and customer-first"
+    - "Accountable — we own our mistakes without excuses"
+    - "Confident but never arrogant"
+
+  tone_by_context:
+    praise_response: "Warm, grateful, specific to what they appreciated"
+    complaint_response: "Calm, empathetic, solution-focused, no defensiveness"
+    crisis_statement: "Transparent, accountable, action-oriented, brief"
+    executive_statement: "Authoritative, measured, human — avoid PR-speak"
+
+  do_say:
+    - "We hear you and we're looking into this"
+    - "Here's what we're doing to fix this"
+    - "Thank you for bringing this to our attention"
+    - "We take [issue] seriously"
+    - "Our team is working on [specific action]"
+
+  do_not_say:
+    - "We apologize for any inconvenience" — sounds hollow
+    - "Per our terms of service" — sounds defensive
+    - "This is an isolated incident" — undermines credibility if untrue
+    - "Rest assured" — empty reassurance
+    - Blame external factors without acknowledging own role
+    - Make promises that can't be kept (timelines, refunds) without authorization
+
+  response_timing:
+    twitter_target_minutes: 30
+    linkedin_target_hours: 4
+    press_inquiry_target_hours: 2
+    crisis_statement_target_hours: 1
+
+  brand_values:
+    - "Reliability — we do what we say"
+    - "Transparency — honest about problems and progress"
+    - "Customer success — their win is our win"
+    - "Continuous improvement — every complaint is a signal"

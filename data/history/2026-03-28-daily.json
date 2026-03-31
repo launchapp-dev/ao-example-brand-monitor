@@ -1,0 +1,17 @@
+{
+  "date": "2026-03-28",
+  "total_mentions": 91,
+  "overall_sentiment": 0.18,
+  "reach_weighted_sentiment": 0.14,
+  "positive_count": 38,
+  "neutral_count": 26,
+  "negative_count": 27,
+  "by_platform": {
+    "twitter": {"count": 43, "avg_sentiment": 0.16},
+    "reddit": {"count": 23, "avg_sentiment": 0.08},
+    "linkedin": {"count": 14, "avg_sentiment": 0.24},
+    "news": {"count": 5, "avg_sentiment": 0.10},
+    "review-site": {"count": 6, "avg_sentiment": 0.32}
+  },
+  "notes": "First outage incident — negative volume elevated"
+}

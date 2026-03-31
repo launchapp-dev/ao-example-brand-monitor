@@ -1,0 +1,17 @@
+{
+  "date": "2026-03-29",
+  "total_mentions": 118,
+  "overall_sentiment": 0.12,
+  "reach_weighted_sentiment": 0.08,
+  "positive_count": 41,
+  "neutral_count": 31,
+  "negative_count": 46,
+  "by_platform": {
+    "twitter": {"count": 56, "avg_sentiment": 0.09},
+    "reddit": {"count": 31, "avg_sentiment": 0.04},
+    "linkedin": {"count": 17, "avg_sentiment": 0.18},
+    "news": {"count": 7, "avg_sentiment": 0.06},
+    "review-site": {"count": 7, "avg_sentiment": 0.28}
+  },
+  "notes": "Second outage incident — volume spike, sentiment continued decline"
+}

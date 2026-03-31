@@ -1,0 +1,58 @@
+default_workflow_ref: daily-monitoring
+
+workflows:
+  - id: daily-monitoring
+    name: "Daily Brand Monitoring"
+    description: "Full brand monitoring cycle: collect mentions, analyze sentiment, check competitive position, detect crisis, report or respond"
+    phases:
+      - collect-mentions
+      - validate-mentions
+      - score-sentiment
+      - analyze-sentiment
+      - competitive-comparison
+      - detect-crisis:
+          on_verdict:
+            nominal:
+              target: generate-report
+            watch:
+              target: generate-report
+            alert:
+              target: draft-response
+            crisis:
+              target: draft-response
+      - draft-response
+      - generate-report
+    post_success:
+      notify: true
+
+  - id: crisis-check
+    name: "Quick Crisis Check"
+    description: "Rapid severity check — collect, validate, score, analyze sentiment, detect crisis. Skips competitive analysis and reporting."
+    phases:
+      - collect-mentions
+      - validate-mentions
+      - score-sentiment
+      - analyze-sentiment
+      - detect-crisis
+
+  - id: weekly-summary
+    name: "Weekly Brand Summary"
+    description: "Full pipeline run with enhanced reporting for weekly brand health dashboard"
+    phases:
+      - collect-mentions
+      - validate-mentions
+      - score-sentiment
+      - analyze-sentiment
+      - competitive-comparison
+      - detect-crisis:
+          on_verdict:
+            nominal:
+              target: generate-report
+            watch:
+              target: generate-report
+            alert:
+              target: draft-response
+            crisis:
+              target: draft-response
+      - draft-response
+      - generate-report

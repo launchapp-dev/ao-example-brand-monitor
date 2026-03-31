@@ -1,0 +1,45 @@
+thresholds:
+  watch:
+    sentiment_drop_from_7d: 0.10
+    negative_volume_multiplier: 1.5
+    high_reach_negative_count: 2
+    negative_executive_mentions: 1
+
+  alert:
+    sentiment_drop_from_7d: 0.20
+    negative_volume_multiplier: 2.0
+    high_reach_negative_count: 3
+    single_viral_reach: 5000
+    negative_executive_mentions: 3
+    negative_news_count: 2
+
+  crisis:
+    sentiment_drop_from_7d: 0.30
+    negative_volume_multiplier: 3.0
+    high_reach_negative_count: 5
+    single_viral_reach: 10000
+    negative_executive_mentions: 5
+    negative_news_count: 4
+    sustained_negative_hours: 6
+
+scoring:
+  severity_weights:
+    sentiment_drop: 30
+    volume_spike: 20
+    viral_complaint: 25
+    executive_mention: 15
+    competitor_displacement: 10
+
+escalation:
+  alert_recipients:
+    - role: "PR Manager"
+      urgency: "within 2 hours"
+    - role: "Marketing Director"
+      urgency: "within 2 hours"
+  crisis_recipients:
+    - role: "PR Manager"
+      urgency: "immediate"
+    - role: "CMO"
+      urgency: "immediate"
+    - role: "CEO"
+      urgency: "within 30 minutes"

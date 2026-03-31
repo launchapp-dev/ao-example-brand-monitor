@@ -1,0 +1,48 @@
+brand:
+  name: "Apex Software"
+  short_name: "Apex"
+  industry: "B2B SaaS"
+  description: "Enterprise project management and team collaboration platform"
+
+  keywords:
+    primary:
+      - "Apex Software"
+      - "ApexSoftware"
+      - "@ApexSoftware"
+      - "#ApexSoftware"
+    products:
+      - "Apex Projects"
+      - "Apex Teams"
+      - "Apex Analytics"
+      - "ApexAPI"
+    variations:
+      - "apex software review"
+      - "apex project management"
+      - "apex saas"
+
+  executives:
+    - name: "Jordan Kim"
+      title: "CEO"
+      handles: ["@jordankim_apex", "Jordan Kim Apex"]
+    - name: "Alex Rivera"
+      title: "CTO"
+      handles: ["@arivera_tech", "Alex Rivera Apex"]
+
+  exclude_keywords:
+    - "apex legends"
+    - "apex predator"
+    - "apex sports"
+    - "apex auto"
+
+platforms:
+  monitored:
+    - twitter
+    - linkedin
+    - reddit
+    - hackernews
+    - g2
+    - capterra
+    - trustpilot
+    - techcrunch
+    - venturebeat
+    - producthunt
